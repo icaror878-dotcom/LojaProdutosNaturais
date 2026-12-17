@@ -3,6 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import javax.swing.JOptionPane;
+import javax.swing.RowFilter;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 
 /**
  *
@@ -17,6 +21,8 @@ public class TelaPrincipal extends javax.swing.JFrame {
      */
     public TelaPrincipal() {
         initComponents();
+        setLocationRelativeTo(null);
+
     }
 
     /**
@@ -28,21 +34,257 @@ public class TelaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        painelPrincipal = new javax.swing.JPanel();
+        painelCabecalho = new javax.swing.JPanel();
+        ltltitulo = new javax.swing.JLabel();
+        lblSubtitulo = new javax.swing.JLabel();
+        lblPesquisa = new javax.swing.JLabel();
+        txtPesquisa = new javax.swing.JTextField();
+        bttPesquisa = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblProdutos = new javax.swing.JTable();
+        bttNovoProduto = new javax.swing.JButton();
+        bttEditar = new javax.swing.JButton();
+        bttExcluir = new javax.swing.JButton();
+        bttAtualizar = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Loja de Produtos Naturais");
+        setPreferredSize(new java.awt.Dimension(1000, 650));
+
+        painelPrincipal.setBackground(new java.awt.Color(245, 247, 243));
+        painelPrincipal.setPreferredSize(new java.awt.Dimension(1000, 650));
+
+        painelCabecalho.setBackground(new java.awt.Color(37, 77, 57));
+
+        ltltitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        ltltitulo.setForeground(new java.awt.Color(255, 255, 255));
+        ltltitulo.setText("Loja de Produtos Naturais");
+
+        lblSubtitulo.setForeground(new java.awt.Color(213, 229, 213));
+        lblSubtitulo.setText("Sistema de Gerenciamento de produtos");
+
+        javax.swing.GroupLayout painelCabecalhoLayout = new javax.swing.GroupLayout(painelCabecalho);
+        painelCabecalho.setLayout(painelCabecalhoLayout);
+        painelCabecalhoLayout.setHorizontalGroup(
+            painelCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painelCabecalhoLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(painelCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(ltltitulo)
+                    .addComponent(lblSubtitulo))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        painelCabecalhoLayout.setVerticalGroup(
+            painelCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painelCabecalhoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(ltltitulo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSubtitulo)
+                .addContainerGap(46, Short.MAX_VALUE))
+        );
+
+        lblPesquisa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblPesquisa.setForeground(new java.awt.Color(37, 77, 57));
+        lblPesquisa.setText("Pesquisar produto por nome ou ID");
+
+        txtPesquisa.setBackground(new java.awt.Color(220, 232, 216));
+        txtPesquisa.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtPesquisa.setForeground(new java.awt.Color(51, 51, 51));
+        txtPesquisa.setPreferredSize(new java.awt.Dimension(600, 35));
+        txtPesquisa.addActionListener(this::txtPesquisaActionPerformed);
+
+        bttPesquisa.setBackground(new java.awt.Color(220, 232, 216));
+        bttPesquisa.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttPesquisa.setForeground(new java.awt.Color(37, 77, 57));
+        bttPesquisa.setText("Pesquisar");
+        bttPesquisa.setPreferredSize(new java.awt.Dimension(130, 35));
+        bttPesquisa.addActionListener(this::bttPesquisaActionPerformed);
+
+        tblProdutos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tblProdutos.setForeground(new java.awt.Color(51, 51, 51));
+        tblProdutos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Nome", "Categoria", "Preço (R$)", "Estoque"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Double.class, java.lang.Integer.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblProdutos.setRowHeight(28);
+        tblProdutos.setSelectionBackground(new java.awt.Color(220, 232, 216));
+        tblProdutos.setSelectionForeground(new java.awt.Color(37, 77, 57));
+        jScrollPane1.setViewportView(tblProdutos);
+
+        bttNovoProduto.setBackground(new java.awt.Color(37, 77, 57));
+        bttNovoProduto.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttNovoProduto.setForeground(new java.awt.Color(255, 255, 255));
+        bttNovoProduto.setText("Novo Produto ");
+        bttNovoProduto.setPreferredSize(new java.awt.Dimension(140, 30));
+        bttNovoProduto.addActionListener(this::bttNovoProdutoActionPerformed);
+
+        bttEditar.setBackground(new java.awt.Color(220, 232, 216));
+        bttEditar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttEditar.setForeground(new java.awt.Color(37, 77, 57));
+        bttEditar.setText("Editar");
+        bttEditar.setPreferredSize(new java.awt.Dimension(140, 30));
+        bttEditar.addActionListener(this::bttEditarActionPerformed);
+
+        bttExcluir.setBackground(new java.awt.Color(168, 71, 64));
+        bttExcluir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttExcluir.setForeground(new java.awt.Color(255, 255, 255));
+        bttExcluir.setText("Excluir");
+        bttExcluir.setPreferredSize(new java.awt.Dimension(140, 30));
+        bttExcluir.addActionListener(this::bttExcluirActionPerformed);
+
+        bttAtualizar.setBackground(new java.awt.Color(220, 232, 216));
+        bttAtualizar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttAtualizar.setForeground(new java.awt.Color(37, 77, 57));
+        bttAtualizar.setText("Atualizar");
+        bttAtualizar.setPreferredSize(new java.awt.Dimension(140, 30));
+        bttAtualizar.addActionListener(this::bttAtualizarActionPerformed);
+
+        javax.swing.GroupLayout painelPrincipalLayout = new javax.swing.GroupLayout(painelPrincipal);
+        painelPrincipal.setLayout(painelPrincipalLayout);
+        painelPrincipalLayout.setHorizontalGroup(
+            painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(painelCabecalho, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(painelPrincipalLayout.createSequentialGroup()
+                        .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblPesquisa)
+                            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                                .addComponent(txtPesquisa, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGap(33, 33, 33)
+                                .addComponent(bttPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane1)
+                            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                                .addComponent(bttNovoProduto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(67, 67, 67)
+                                .addComponent(bttEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(bttExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(63, 63, 63)
+                                .addComponent(bttAtualizar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 231, Short.MAX_VALUE))))
+        );
+        painelPrincipalLayout.setVerticalGroup(
+            painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(painelCabecalho, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblPesquisa)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bttPesquisa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bttNovoProduto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bttEditar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bttExcluir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bttAtualizar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(18, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(painelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(painelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 414, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void txtPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPesquisaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPesquisaActionPerformed
+
+    private void bttPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttPesquisaActionPerformed
+      DefaultTableModel modelo = (DefaultTableModel) tblProdutos.getModel();
+
+TableRowSorter<DefaultTableModel> filtro =
+        new TableRowSorter<>(modelo);
+
+tblProdutos.setRowSorter(filtro);
+
+String pesquisa = txtPesquisa.getText().trim();
+
+filtro.setRowFilter(RowFilter.regexFilter(
+        "(?i)" + java.util.regex.Pattern.quote(pesquisa), 0, 1));
+    }//GEN-LAST:event_bttPesquisaActionPerformed
+
+    private void bttEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttEditarActionPerformed
+        int linha = tblProdutos.getSelectedRow();
+
+if (linha == -1) {
+    JOptionPane.showMessageDialog(this,
+            "Selecione um produto para editar.");
+    return;
+}
+
+// Integrar edição com ProdutoController.
+    }//GEN-LAST:event_bttEditarActionPerformed
+
+    private void bttNovoProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttNovoProdutoActionPerformed
+        TelaCadastroProduto tela = new TelaCadastroProduto();
+    tela.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+    tela.setVisible(true);
+    }//GEN-LAST:event_bttNovoProdutoActionPerformed
+
+    private void bttExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttExcluirActionPerformed
+      int linha = tblProdutos.getSelectedRow();
+
+if (linha == -1) {
+    JOptionPane.showMessageDialog(this,
+            "Selecione um produto para excluir.");
+    return;
+}
+
+int resposta = JOptionPane.showConfirmDialog(this,
+        "Deseja excluir este produto?",
+        "Confirmar exclusão",
+        JOptionPane.YES_NO_OPTION);
+
+if (resposta == JOptionPane.YES_OPTION) {
+    // Integrar exclusão com ProdutoController.
+}
+    }//GEN-LAST:event_bttExcluirActionPerformed
+
+    private void bttAtualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttAtualizarActionPerformed
+       txtPesquisa.setText("");
+tblProdutos.setRowSorter(null);
+
+// Integrar atualização com ProdutoController.
+    }//GEN-LAST:event_bttAtualizarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +312,18 @@ public class TelaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton bttAtualizar;
+    private javax.swing.JButton bttEditar;
+    private javax.swing.JButton bttExcluir;
+    private javax.swing.JButton bttNovoProduto;
+    private javax.swing.JButton bttPesquisa;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblPesquisa;
+    private javax.swing.JLabel lblSubtitulo;
+    private javax.swing.JLabel ltltitulo;
+    private javax.swing.JPanel painelCabecalho;
+    private javax.swing.JPanel painelPrincipal;
+    private javax.swing.JTable tblProdutos;
+    private javax.swing.JTextField txtPesquisa;
     // End of variables declaration//GEN-END:variables
 }
