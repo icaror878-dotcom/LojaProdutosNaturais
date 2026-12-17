@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package view;
+import models.Produto;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -17,6 +19,8 @@ public class TelaCadastroProduto extends javax.swing.JFrame {
      */
     public TelaCadastroProduto() {
         initComponents();
+        pack();
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -28,22 +32,229 @@ public class TelaCadastroProduto extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        painelPrincipal = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        tblSubtitulo = new javax.swing.JLabel();
+        txtNome = new javax.swing.JLabel();
+        txtCategoria = new javax.swing.JLabel();
+        txtPreco = new javax.swing.JLabel();
+        txtQtd = new javax.swing.JLabel();
+        escritaNome = new javax.swing.JTextField();
+        escritaCategoria = new javax.swing.JTextField();
+        escritaPreco = new javax.swing.JTextField();
+        escritaQtd = new javax.swing.JTextField();
+        bttVoltar = new javax.swing.JButton();
+        bttLimpar = new javax.swing.JButton();
+        bttSalvar = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Loja de Produtos Naturais");
+        setPreferredSize(new java.awt.Dimension(600, 480));
+        setResizable(false);
+
+        painelPrincipal.setBackground(new java.awt.Color(245, 247, 243));
+        painelPrincipal.setPreferredSize(new java.awt.Dimension(800, 600));
+
+        jPanel1.setBackground(new java.awt.Color(37, 77, 57));
+
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setText("Cadastro de Produtos");
+
+        tblSubtitulo.setForeground(new java.awt.Color(213, 229, 213));
+        tblSubtitulo.setText("Gerenciamento de produtos naturais");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(tblSubtitulo))
+                    .addComponent(lblTitulo))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTitulo)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(tblSubtitulo)
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+
+        txtNome.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txtNome.setForeground(new java.awt.Color(37, 77, 57));
+        txtNome.setText("Nome do produto ");
+
+        txtCategoria.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txtCategoria.setForeground(new java.awt.Color(37, 77, 57));
+        txtCategoria.setText("Categoria");
+
+        txtPreco.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txtPreco.setForeground(new java.awt.Color(37, 77, 57));
+        txtPreco.setText("Preço de Venda (R$)");
+
+        txtQtd.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txtQtd.setForeground(new java.awt.Color(37, 77, 57));
+        txtQtd.setText("Quantidade em estoque");
+
+        escritaNome.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        escritaNome.setForeground(new java.awt.Color(51, 51, 51));
+        escritaNome.setPreferredSize(new java.awt.Dimension(500, 35));
+
+        escritaCategoria.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        escritaCategoria.setForeground(new java.awt.Color(51, 51, 51));
+        escritaCategoria.setPreferredSize(new java.awt.Dimension(500, 35));
+        escritaCategoria.addHierarchyListener(this::escritaCategoriaHierarchyChanged);
+        escritaCategoria.addActionListener(this::escritaCategoriaActionPerformed);
+
+        escritaPreco.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        escritaPreco.setForeground(new java.awt.Color(51, 51, 51));
+        escritaPreco.setPreferredSize(new java.awt.Dimension(240, 35));
+
+        escritaQtd.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        escritaQtd.setForeground(new java.awt.Color(51, 51, 51));
+        escritaQtd.setPreferredSize(new java.awt.Dimension(240, 35));
+        escritaQtd.addActionListener(this::escritaQtdActionPerformed);
+
+        bttVoltar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttVoltar.setForeground(new java.awt.Color(37, 77, 57));
+        bttVoltar.setText("Voltar");
+        bttVoltar.setPreferredSize(new java.awt.Dimension(120, 38));
+        bttVoltar.addActionListener(this::bttVoltarActionPerformed);
+
+        bttLimpar.setBackground(new java.awt.Color(220, 232, 216));
+        bttLimpar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttLimpar.setForeground(new java.awt.Color(37, 77, 57));
+        bttLimpar.setText("Limpar");
+        bttLimpar.setPreferredSize(new java.awt.Dimension(120, 38));
+        bttLimpar.addActionListener(this::bttLimparActionPerformed);
+
+        bttSalvar.setBackground(new java.awt.Color(37, 77, 57));
+        bttSalvar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        bttSalvar.setForeground(new java.awt.Color(255, 255, 255));
+        bttSalvar.setText("Salvar");
+        bttSalvar.setPreferredSize(new java.awt.Dimension(120, 38));
+        bttSalvar.addActionListener(this::bttSalvarActionPerformed);
+
+        javax.swing.GroupLayout painelPrincipalLayout = new javax.swing.GroupLayout(painelPrincipal);
+        painelPrincipal.setLayout(painelPrincipalLayout);
+        painelPrincipalLayout.setHorizontalGroup(
+            painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtNome)
+                    .addComponent(escritaNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtCategoria)
+                    .addComponent(escritaCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(painelPrincipalLayout.createSequentialGroup()
+                        .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtPreco)
+                            .addComponent(escritaPreco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(escritaQtd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtQtd)))
+                    .addGroup(painelPrincipalLayout.createSequentialGroup()
+                        .addComponent(bttSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(bttLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(67, 67, 67)
+                        .addComponent(bttVoltar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(53, 215, Short.MAX_VALUE))
+        );
+        painelPrincipalLayout.setVerticalGroup(
+            painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(painelPrincipalLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(txtNome)
+                .addGap(7, 7, 7)
+                .addComponent(escritaNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtCategoria)
+                .addGap(10, 10, 10)
+                .addComponent(escritaCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtQtd)
+                    .addComponent(txtPreco))
+                .addGap(13, 13, 13)
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(escritaPreco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(escritaQtd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(painelPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(bttSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bttLimpar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bttVoltar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(painelPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 760, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(painelPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, 383, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void escritaCategoriaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_escritaCategoriaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_escritaCategoriaActionPerformed
+
+    private void escritaQtdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_escritaQtdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_escritaQtdActionPerformed
+
+    private void escritaCategoriaHierarchyChanged(java.awt.event.HierarchyEvent evt) {//GEN-FIRST:event_escritaCategoriaHierarchyChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_escritaCategoriaHierarchyChanged
+
+    private void bttLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttLimparActionPerformed
+        escritaNome.setText("");
+        escritaCategoria.setText("");
+        escritaPreco.setText("");
+        escritaQtd.setText("");
+        
+        escritaNome.requestFocus();
+    }//GEN-LAST:event_bttLimparActionPerformed
+
+    private void bttVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttVoltarActionPerformed
+        dispose();
+    }//GEN-LAST:event_bttVoltarActionPerformed
+
+    private void bttSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bttSalvarActionPerformed
+        try {
+            String nome = escritaNome.getText().trim();
+            String categoria = escritaCategoria.getText().trim();
+             double preco = Double.parseDouble(escritaPreco.getText().trim());
+             int quantidade = Integer.parseInt(escritaQtd.getText().trim());
+             Produto produto = new Produto( 0, nome, categoria, preco, quantidade);
+             
+          // Integrar com ProdutoController 
+          
+        }catch (NumberFormatException e ){ JOptionPane.showMessageDialog(this, "Informe valores numéricos válidos");
+    }//GEN-LAST:event_bttSalvarActionPerformed
+    }
     /**
      * @param args the command line arguments
      */
@@ -70,5 +281,20 @@ public class TelaCadastroProduto extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton bttLimpar;
+    private javax.swing.JButton bttSalvar;
+    private javax.swing.JButton bttVoltar;
+    private javax.swing.JTextField escritaCategoria;
+    private javax.swing.JTextField escritaNome;
+    private javax.swing.JTextField escritaPreco;
+    private javax.swing.JTextField escritaQtd;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel painelPrincipal;
+    private javax.swing.JLabel tblSubtitulo;
+    private javax.swing.JLabel txtCategoria;
+    private javax.swing.JLabel txtNome;
+    private javax.swing.JLabel txtPreco;
+    private javax.swing.JLabel txtQtd;
     // End of variables declaration//GEN-END:variables
 }
